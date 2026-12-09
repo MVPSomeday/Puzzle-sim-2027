@@ -33,7 +33,7 @@ A cosy jigsaw puzzle game made as a Christmas present for my grandparents, Nanny
 
 | Sort pieces | Where does it go? | Well done! |
 | --- | --- | --- |
-| ![Sort pieces](docs/screenshots/sort-pieces.jpg) | ![Hint](docs/screenshots/5_hint.jpg) | ![Win screen](docs/screenshots/well-done.jpg) |
+| ![Sort pieces](docs/screenshots/sort-pieces.jpg) | ![Hint](docs/screenshots/hint.jpg) | ![Win screen](docs/screenshots/well-done.jpg) |
 
 ## How it's built
 
@@ -64,10 +64,20 @@ To run them:
 ```
 pip install playwright
 python -m playwright install chromium
-python tests/t22.py        # make a puzzle, solve it, check the win screen and gallery
+python tests/run_all.py              # every script except the slow 10,000-piece test
+python tests/run_all.py --all        # include it
+python tests/run_all.py photo_to_finish   # just one: make a puzzle, solve it, check the win screen and gallery
 ```
 
-Each script prints `errors []` when the page threw no JavaScript errors, and saves a few screenshots into the folder you run it from.
+Each script prints `errors []` when the page threw no JavaScript errors. `run_all.py` gives each script its own folder under `tests/output/` for the screenshots it saves; that folder is ignored by git. See [tests/README.md](tests/README.md) for what each script checks.
+
+## What's in this repo
+
+```
+index.html          the whole game: open it in a browser to play
+docs/screenshots/   pictures used in this README (menu.jpg is also the test photo)
+tests/              Playwright scripts that check each release
+```
 
 ## Version
 
