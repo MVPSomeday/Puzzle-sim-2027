@@ -80,7 +80,9 @@ Each script prints `errors []` when the page threw no JavaScript errors. `run_al
 ```
 index.html          the whole game: open it in a browser to play
 docs/screenshots/   pictures used in this README (menu.jpg is also the test photo)
+docs/CHANGELOG.md   what changed in each update and how it was checked
 tests/              Playwright scripts that check each release
+.github/            the pull request template and the checks GitHub runs on every pull request
 CLAUDE.md           notes for working on the code with Claude Code (layout of index.html, rules, testing)
 ```
 

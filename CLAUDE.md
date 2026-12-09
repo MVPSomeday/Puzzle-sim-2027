@@ -9,6 +9,17 @@ A jigsaw puzzle game made as a Christmas present for Nanny & Grandad. The whole 
 - **Made for older players.** Mouse only, with no keyboard shortcuts needed to play. Text scales with the `--s` CSS variable (`settings.textSize`; `extra_large_text.py` tests it at 1.3), and pop-ups must keep their buttons on screen at extra-large text on a 1366×768 laptop. Use plain, friendly wording in anything the player sees.
 - **British English** in all player-facing text (colour, favourite).
 
+## How to work
+
+- Make a branch for each change and open a pull request. Never push straight to `main`.
+- Keep each pull request to one change, and fill in the template: what changed, how it was checked, what was not tested.
+- Add a short entry at the top of `docs/CHANGELOG.md` in the same pull request (what changed, how it was checked).
+- Update `README.md` when what the player sees, how to play or how to test changes.
+- GitHub runs `ruff check tests --select F` and `python tests/run_all.py` on every pull request. Keep them passing.
+- Say plainly what was and was not tested. Never claim something works if it has not been run.
+- Ask before deleting files or adding anything the game would download.
+- Explain things in plain British English.
+
 ## Finding your way around `index.html`
 
 The file is about 1 MB, but most of that is three base64 images, each on a single line:

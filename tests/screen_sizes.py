@@ -1,4 +1,4 @@
-import asyncio, sys
+import asyncio
 from playwright.async_api import async_playwright
 import pathlib; URL=(pathlib.Path(__file__).resolve().parents[1]/'index.html').as_uri()
 async def shots(b,w,h,tag):
