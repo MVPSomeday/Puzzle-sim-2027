@@ -4,7 +4,7 @@ A cosy jigsaw puzzle game made as a Christmas present for my grandparents, Nanny
 
 ![The office when the game opens](docs/screenshots/office-standing.jpg)
 
-**Play it:** download `index.html` and double-click it, or open the GitHub Pages link if this repo has Pages turned on. No install, no internet needed. It works best in Google Chrome or Microsoft Edge.
+**Play it:** open **https://mvpsomeday.github.io/Puzzle-sim-2027/** in your browser, or download `index.html` and double-click it. There's nothing to install, and the downloaded file works without the internet. It works best in Google Chrome or Microsoft Edge.
 
 ## What it does
 
@@ -31,9 +31,13 @@ A cosy jigsaw puzzle game made as a Christmas present for my grandparents, Nanny
      Puzzle gallery/Finished/
   ```
 
+  <img src="docs/screenshots/folders.jpg" alt="The game offering to keep puzzles in a folder" width="600">
+
 | Sort pieces | Where does it go? | Well done! |
 | --- | --- | --- |
 | ![Sort pieces](docs/screenshots/sort-pieces.jpg) | ![Hint](docs/screenshots/hint.jpg) | ![Win screen](docs/screenshots/well-done.jpg) |
+| **The menu** | **Making a puzzle** | **The gallery** |
+| ![The menu on the office computer](docs/screenshots/menu.jpg) | ![Choosing pieces, shape, size and table](docs/screenshots/puzzle-maker.jpg) | ![A finished puzzle framed in the gallery](docs/screenshots/gallery.jpg) |
 
 ## How it's built
 
