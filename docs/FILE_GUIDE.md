@@ -33,7 +33,7 @@ So a change the player will notice **always** changes `index.html`. If a pull re
 | File | What it is | When it changes |
 | --- | --- | --- |
 | `docs/FILE_GUIDE.md` | This guide. | Whenever a file is added, renamed or removed, or a file's job changes. `tests/file_guide.py` fails if a file is missing from it |
-| `docs/BUILDING_WITH_CLAUDE.md` | A step-by-step guide to making a change with Claude, with the words explained, example requests and how to read a pull request. | When the way of working changes |
+| `docs/BUILDING_WITH_CLAUDE.md` | A step-by-step guide to making a change with Claude, with the words explained, the to-do list (GitHub Issues), example requests and how to read a pull request. | When the way of working changes |
 | `docs/CHANGELOG.md` | A diary of changes, newest first: what changed and how it was checked. | With **every** change |
 | `docs/screenshots/` | The pictures shown in the README. `menu.jpg` is also the photo two of the tests turn into a puzzle, so don't delete it. | When the game looks different |
 

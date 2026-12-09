@@ -22,6 +22,7 @@ The people asking for changes may not be programmers. They describe what they wa
 
 - Make a branch for each change and open a pull request. Never push straight to `main`.
 - Keep each pull request to one change, and fill in every section of the template in plain words. Under **Files changed**, list every file the pull request touches, each with one sentence on what changed in it and why.
+- The project's to-do list is GitHub Issues. When asked to add a task, open an issue saying what, why, the steps and how to tell it's done. When a pull request does a task, write `Closes #N` in its description so the issue closes when it's merged. The repo is public, so nothing private goes in an issue.
 - Add a short entry at the top of `docs/CHANGELOG.md` in the same pull request (what changed, how it was checked).
 - Update `README.md` when what the player sees, how to play or how to test changes.
 - Update `docs/FILE_GUIDE.md` when a file is added, renamed or removed, or a file's job changes. `tests/file_guide.py` fails if a file isn't listed in it.

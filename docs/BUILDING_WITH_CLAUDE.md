@@ -4,7 +4,7 @@ How to change Puzzle Sim 2027 with Claude's help if you're not a programmer. You
 
 To see what each file is for, read the [File guide](FILE_GUIDE.md).
 
-**Contents:** [Words you'll see](#words-youll-see) · [What you need](#what-you-need) · [How a change happens](#how-a-change-happens) · [Asking for a change](#asking-for-a-change) · [Reading a pull request](#reading-a-pull-request) · [Trying a change yourself](#trying-a-change-yourself) · [Saying yes or no](#saying-yes-or-no) · [If something goes wrong](#if-something-goes-wrong) · [Things Claude should always do](#things-claude-should-always-do)
+**Contents:** [Words you'll see](#words-youll-see) · [What you need](#what-you-need) · [How a change happens](#how-a-change-happens) · [The to-do list](#the-to-do-list) · [Asking for a change](#asking-for-a-change) · [Reading a pull request](#reading-a-pull-request) · [Trying a change yourself](#trying-a-change-yourself) · [Saying yes or no](#saying-yes-or-no) · [If something goes wrong](#if-something-goes-wrong) · [Things Claude should always do](#things-claude-should-always-do)
 
 ## Words you'll see
 
@@ -16,6 +16,7 @@ To see what each file is for, read the [File guide](FILE_GUIDE.md).
 | **Branch** | A separate working copy for one change, so `main` isn't touched until the change is approved. Like drafting a letter before sending it |
 | **Commit** | A saved step on a branch, with a note saying what it did |
 | **Pull request** (or "PR") | A request to copy a branch's changes into `main`. It shows exactly what changed, line by line, with an explanation, so someone can check it before it goes in |
+| **Issue** | One task on the project's to-do list, kept in the **Issues** tab on GitHub. It can be a job to do, an idea or something that's broken |
 | **Merge** | Saying yes to a pull request: its changes go into `main` and the game is updated |
 | **Diff** | The before-and-after view of a file. Removed lines are red with a `-`; added lines are green with a `+` |
 | **Checks** (or "CI") | GitHub's automatic tests, run on every pull request. A green tick means they passed; a red cross means something failed |
@@ -46,6 +47,19 @@ You don't need to install anything else. Claude runs the tests on its own comput
 | 7 | You | Ask Claude for any changes, or **merge** it. GitHub Pages updates within a few minutes |
 
 `main` is never changed directly. Nothing reaches the game until a person merges a pull request, so you can't break the game just by asking Claude for something.
+
+## The to-do list
+
+The project's to-do list is the **Issues** tab at the top of the repository on GitHub. Each task is one **issue**, with a number such as #3. Pull requests share the same numbering, so #1 and #2 are pull requests and #3 is the first issue.
+
+| You want to… | Do this |
+| --- | --- |
+| See what's left to do | Open the **Issues** tab. It shows open tasks first |
+| Add a task | Ask Claude ("Add a task to make the hint glow brighter"), or press **New issue** on GitHub. Write what you want and why, and how you'll know it's done |
+| Get Claude to do a task | Give Claude the link or number: "Please do issue #5." |
+| Tick a task off | Open it and press **Close issue**. If a pull request does the task, Claude writes "Closes #5" in its description, and the issue closes by itself when the pull request is merged |
+
+The repository is public, so anyone can read the issues. Don't put anything private in them, such as email addresses or family details.
 
 ## Asking for a change
 
@@ -127,6 +141,7 @@ Test puzzles you make in a downloaded copy are saved in your browser alongside a
 These are written in `CLAUDE.md`, so Claude follows them in every session. If one is missed, point it out.
 
 - Make a branch and a pull request for every change, one change at a time, and never change `main` directly.
+- Write "Closes #N" in a pull request that does a task from the Issues tab, so the task ticks itself off when it's merged.
 - Fill in every section of the pull request, including every file touched and why, in plain words.
 - Add an entry to the change log, and update the README and the File guide when they're affected.
 - Run the tests, and say plainly what was and wasn't tested.

@@ -4,7 +4,7 @@ What changed and how it was checked. Newest first. Add an entry with every chang
 
 ## 9 December 2026: Plain-English guides for people who don't write code
 
-**What changed:** added `docs/FILE_GUIDE.md` (what every file and every section of `index.html` is for) and `docs/BUILDING_WITH_CLAUDE.md` (the words explained, how a change happens, example requests, how to read and try a pull request). The pull request template now asks for every file touched and why, and how to try the change. `CLAUDE.md` tells Claude that the people asking may not be programmers and to explain everything plainly. Added `tests/file_guide.py`, which fails if a file is missing from the File guide. The README links to both guides. `index.html` did not change.
+**What changed:** added `docs/FILE_GUIDE.md` (what every file and every section of `index.html` is for) and `docs/BUILDING_WITH_CLAUDE.md` (the words explained, how a change happens, example requests, how to read and try a pull request, and using GitHub Issues as the to-do list). The pull request template now asks for every file touched and why, and how to try the change. `CLAUDE.md` tells Claude that the people asking may not be programmers, to explain everything plainly, and to use GitHub Issues as the to-do list. Added `tests/file_guide.py`, which fails if a file is missing from the File guide. The README links to both guides. `index.html` did not change.
 
 **How it was checked:** `python tests/run_all.py` (all 14 scripts, including the new one) and `ruff check tests --select F`. `file_guide.py` was also run with a file left out of the guide, to show it fails. Nobody who doesn't write code has followed the guide yet.
 
