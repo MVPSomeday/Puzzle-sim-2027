@@ -20,5 +20,6 @@ The easiest way to run them is `python tests/run_all.py` from the top of the rep
 | extra_large_text.py | Extra-large text on a small laptop screen | t25 |
 | puzzle_folders.py | Puzzle folders: setup, saving, moving to Finished, restoring from disk, deleting | t26 |
 | hint.py | "Where does it go?" hint | t29 |
+| file_guide.py | `docs/FILE_GUIDE.md` lists every file in the project (doesn't open the game) | new |
 
 `puzzle_folders.py` uses the browser's private file system as a stand-in for a real folder, because the folder picker window can't be opened in automated tests. `photo_to_finish.py` and `puzzle_folders.py` use `docs/screenshots/menu.jpg` as their test photo.

@@ -78,13 +78,17 @@ Each script prints `errors []` when the page threw no JavaScript errors. `run_al
 ## What's in this repo
 
 ```
-index.html          the whole game: open it in a browser to play
-docs/screenshots/   pictures used in this README (menu.jpg is also the test photo)
-docs/CHANGELOG.md   what changed in each update and how it was checked
-tests/              Playwright scripts that check each release
-.github/            the pull request template and the checks GitHub runs on every pull request
-CLAUDE.md           notes for working on the code with Claude Code (layout of index.html, rules, testing)
+index.html                     the whole game: open it in a browser to play
+docs/BUILDING_WITH_CLAUDE.md   how to change the game with Claude if you're not a programmer
+docs/FILE_GUIDE.md             what every file is for, in plain English
+docs/CHANGELOG.md              what changed in each update and how it was checked
+docs/screenshots/              pictures used in this README (menu.jpg is also the test photo)
+tests/                         Playwright scripts that check each release
+.github/                       the pull request template and the checks GitHub runs on every pull request
+CLAUDE.md                      notes for working on the code with Claude (layout of index.html, rules, testing)
 ```
+
+**Want to change something but don't write code?** Read [Building with Claude](docs/BUILDING_WITH_CLAUDE.md). It explains the words, the steps and how to check a change before it goes into the game. The [File guide](docs/FILE_GUIDE.md) explains what each file does.
 
 ## Version
 
