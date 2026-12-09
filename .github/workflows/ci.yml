@@ -1,0 +1,31 @@
+name: checks
+
+# Runs on every pull request and on every change to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright ruff
+      - name: Check the test scripts for mistakes (unused imports, undefined names)
+        run: ruff check tests --select F
+      - name: Install Chrome for Playwright
+        run: python -m playwright install --with-deps chromium
+      - name: Run the test scripts (all except the slow 10,000-piece test)
+        run: python tests/run_all.py
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-screenshots
+          path: tests/output
+          if-no-files-found: ignore

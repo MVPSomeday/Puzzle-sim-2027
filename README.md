@@ -4,7 +4,7 @@ A cosy jigsaw puzzle game made as a Christmas present for my grandparents, Nanny
 
 ![The office when the game opens](docs/screenshots/office-standing.jpg)
 
-**Play it:** download `index.html` and double-click it, or open the GitHub Pages link if this repo has Pages turned on. No install, no internet needed. It works best in Google Chrome or Microsoft Edge.
+**Play it:** open **https://mvpsomeday.github.io/Puzzle-sim-2027/** in your browser, or download `index.html` and double-click it. There's nothing to install, and the downloaded file works without the internet. It works best in Google Chrome or Microsoft Edge.
 
 ## What it does
 
@@ -31,9 +31,13 @@ A cosy jigsaw puzzle game made as a Christmas present for my grandparents, Nanny
      Puzzle gallery/Finished/
   ```
 
+  <img src="docs/screenshots/folders.jpg" alt="The game offering to keep puzzles in a folder" width="600">
+
 | Sort pieces | Where does it go? | Well done! |
 | --- | --- | --- |
-| ![Sort pieces](docs/screenshots/sort-pieces.jpg) | ![Hint](docs/screenshots/5_hint.jpg) | ![Win screen](docs/screenshots/well-done.jpg) |
+| ![Sort pieces](docs/screenshots/sort-pieces.jpg) | ![Hint](docs/screenshots/hint.jpg) | ![Win screen](docs/screenshots/well-done.jpg) |
+| **The menu** | **Making a puzzle** | **The gallery** |
+| ![The menu on the office computer](docs/screenshots/menu.jpg) | ![Choosing pieces, shape, size and table](docs/screenshots/puzzle-maker.jpg) | ![A finished puzzle framed in the gallery](docs/screenshots/gallery.jpg) |
 
 ## How it's built
 
@@ -64,10 +68,23 @@ To run them:
 ```
 pip install playwright
 python -m playwright install chromium
-python tests/t22.py        # make a puzzle, solve it, check the win screen and gallery
+python tests/run_all.py              # every script except the slow 10,000-piece test
+python tests/run_all.py --all        # include it
+python tests/run_all.py photo_to_finish   # just one: make a puzzle, solve it, check the win screen and gallery
 ```
 
-Each script prints `errors []` when the page threw no JavaScript errors, and saves a few screenshots into the folder you run it from.
+Each script prints `errors []` when the page threw no JavaScript errors. `run_all.py` gives each script its own folder under `tests/output/` for the screenshots it saves; that folder is ignored by git. See [tests/README.md](tests/README.md) for what each script checks.
+
+## What's in this repo
+
+```
+index.html          the whole game: open it in a browser to play
+docs/screenshots/   pictures used in this README (menu.jpg is also the test photo)
+docs/CHANGELOG.md   what changed in each update and how it was checked
+tests/              Playwright scripts that check each release
+.github/            the pull request template and the checks GitHub runs on every pull request
+CLAUDE.md           notes for working on the code with Claude Code (layout of index.html, rules, testing)
+```
 
 ## Version
 

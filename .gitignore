@@ -1,0 +1,12 @@
+# Screenshots saved by the test scripts
+tests/output/
+*.png
+
+# Python
+__pycache__/
+.venv/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -2,7 +2,7 @@ import asyncio, base64
 from playwright.async_api import async_playwright
 import pathlib; URL=(pathlib.Path(__file__).resolve().parents[1]/'index.html').as_uri()
 TREE='''async ()=>{ async function tree(d,p){ let out=[]; for await (const [n,h] of d.entries()){ out.push(p+n+(h.kind==='directory'?'/':'')); if(h.kind==='directory') out=out.concat(await tree(h,p+'   ')); } return out; } return (await tree(await navigator.storage.getDirectory(),'')).join('\\n'); }'''
-pics=[(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/2_menu.jpg')+'','Office in New York.png'),(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/2_menu.jpg')+'','IMG_2041.jpg'),(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/2_menu.jpg')+'','Grand flat.png')]
+pics=[(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/menu.jpg')+'','Office in New York.png'),(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/menu.jpg')+'','IMG_2041.jpg'),(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/menu.jpg')+'','Grand flat.png')]
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(args=['--allow-file-access-from-files'])
@@ -35,7 +35,7 @@ async def main():
         await pg.mouse.click(683,384); await pg.wait_for_timeout(1800)
         await pg.click('#btnNew'); await pg.wait_for_timeout(800); 
         async with pg.expect_file_chooser() as fc: await pg.click('#pkOther')
-        ch=await fc.value; await ch.set_files(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/2_menu.jpg')+''); await pg.wait_for_timeout(1200)
+        ch=await fc.value; await ch.set_files(''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/menu.jpg')+''); await pg.wait_for_timeout(1200)
         await pg.click('#cCount button:has-text("100")'); await pg.click('#cGo')
         await pg.wait_for_function('document.getElementById("busy").classList.contains("hidden") && window.__ps.P && window.__ps.P.atlas', timeout=60000)
         await pg.wait_for_timeout(800); await pg.evaluate('async ()=>{ await window.__ps.saveNow(); await window.__ps.FS.flush(); }')

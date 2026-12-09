@@ -6,7 +6,7 @@ async def main():
         b=await p.chromium.launch(args=['--allow-file-access-from-files'])
         pg=await b.new_page(viewport={'width':1366,'height':768}); errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL); await pg.wait_for_timeout(1500); await pg.mouse.click(683,384); await pg.wait_for_timeout(1700)
-        await pg.set_input_files('#file',''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/2_menu.jpg')+''); await pg.wait_for_timeout(1200)
+        await pg.set_input_files('#file',''+str(pathlib.Path(__file__).resolve().parents[1]/'docs/screenshots/menu.jpg')+''); await pg.wait_for_timeout(1200)
         await pg.screenshot(path='p1_creator.png')
         print('creator opts', await pg.evaluate("()=>[...document.querySelectorAll('#creator button')].map(b=>b.textContent.trim()).join(' | ')"))
         await pg.click('#cCount button:has-text("500")'); await pg.click('#cGo')
