@@ -27,6 +27,7 @@ So a change the player will notice **always** changes `index.html`. If a pull re
 | `README.md` | The project's front page on GitHub: what the game does, screenshots, how to play, how it's built and how to run the tests. | When what the player sees, how to play, or how to test changes |
 | `CLAUDE.md` | Instructions Claude reads automatically at the start of every session in this project: the rules the game must follow, how to work (branches, pull requests, change log), a map of `index.html` and how to run the tests. Think of it as the briefing for a new helper. | When a rule or way of working changes |
 | `.gitignore` | A list of files Git should never save: screenshots made by the tests, Python's temporary files and computer clutter such as `.DS_Store`. It keeps the project tidy. | Rarely |
+| `puzzle-sim-2027/puzzle-sim-2027/.gitignore` | A leftover in the folder the game used to live in, added just before the reorganisation. It does nothing now: the `.gitignore` above already covers everything it lists. Safe to delete once the owner agrees. | When it's deleted |
 
 ### `docs/` (explanations)
 
