@@ -1,0 +1,74 @@
+# Puzzle Sim 2027
+
+A cosy jigsaw puzzle game made as a Christmas present for my grandparents, Nanny & Grandad. It turns any photo into a jigsaw of 100 to 10,000 pieces, set in a 1990s Fleet Street newspaper office high above London at night.
+
+![The office when the game opens](docs/screenshots/office-standing.jpg)
+
+**Play it:** download `index.html` and double-click it, or open the GitHub Pages link if this repo has Pages turned on. No install, no internet needed. It works best in Google Chrome or Microsoft Edge.
+
+## What it does
+
+- **Photo to puzzle:** pick any photo, then choose the piece count (100–10,000), the piece shape (classic, big knobs or square), the piece size and the table finish.
+- **Mouse-only, large text:** made for older players. Text size goes up to extra large, and pop-ups always keep their buttons on screen.
+- **Helpful sounds:** a click when a piece is placed, a softer click when two pieces join on the table, and a "ding-ding" when you are close. There is also a fanfare when you finish, and the volume can be set to Soft, Normal or Loud.
+- **Help when stuck:**
+  - **Sort pieces:** moves loose pieces onto labelled mats, with the edges on one mat and the rest grouped by colour.
+  - **Where does it go?:** makes the selected piece's spot on the board glow.
+  - **Colour palette, magnifier and box-lid picture.**
+  - **Generous snapping** and a **faint picture** on the board.
+- **The office:** the menu lives on a CRT computer on Grandad's desk, and the office has:
+  - a banker's lamp you can switch on and off;
+  - a mug that alternates between NANNY and GRANDAD;
+  - a cigar that smoulders in a crystal ashtray;
+  - the city outside, with searchlights, planes and the odd police light.
+- **Gallery and trophies:** finished puzzles hang in a gilded gallery with captions and collections, and a medal is earned every 10 puzzles, up to 1,000.
+- **Saving:** progress saves automatically in the browser. In Chrome or Edge it can also be kept in a real folder on the computer:
+
+  ```
+  Puzzle Sim 2027/
+     Pictures to puzzle/          <- photos to make puzzles from
+     Puzzle gallery/In progress/  <- one folder per puzzle: picture + puzzle.json
+     Puzzle gallery/Finished/
+  ```
+
+| Sort pieces | Where does it go? | Well done! |
+| --- | --- | --- |
+| ![Sort pieces](docs/screenshots/sort-pieces.jpg) | ![Hint](docs/screenshots/5_hint.jpg) | ![Win screen](docs/screenshots/well-done.jpg) |
+
+## How it's built
+
+Everything is in one self-contained file, `index.html` (about 1 MB). It uses plain HTML, CSS and JavaScript, with no libraries, frameworks or build step.
+
+- **Rendering:** the puzzle table and the office are drawn on `<canvas>`. Pieces are cut with Bézier edge curves and pre-rendered into sprite atlases, so even 10,000 pieces drag smoothly. While a piece is dragged, everything else is cached.
+- **Office scene:** the office is drawn from code in layers: the room, the desk, then live props. A colour-grading pass gives it the "noir" look. The window view is an embedded photo with animated lights on top.
+- **Sound:** every sound effect is synthesised with the Web Audio API, so there are no audio files.
+- **Storage:** IndexedDB keeps a working copy of each puzzle. The File System Access API (`showDirectoryPicker`) mirrors it into the folders above, syncing both ways in Chrome and Edge.
+- **Window photo:** "London from the Shard" by Jordan Ryskamp, via [Unsplash](https://unsplash.com), embedded as base64 in `index.html`. The desk and table wood textures are embedded the same way.
+
+The quickest way to find your way around `index.html` is to search for the `/* ----- ... ----- */` section headers.
+
+## Tests
+
+The `tests/` folder holds the [Playwright](https://playwright.dev/python/) scripts used to check each release. They cover:
+
+- playing a puzzle through to the win screen;
+- the gallery, medals and resuming a saved puzzle;
+- the sort tool and the hint;
+- the folder sync;
+- three screen sizes and extra-large text;
+- sound levels;
+- a 10,000-piece stress test.
+
+To run them:
+
+```
+pip install playwright
+python -m playwright install chromium
+python tests/t22.py        # make a puzzle, solve it, check the win screen and gallery
+```
+
+Each script prints `errors []` when the page threw no JavaScript errors, and saves a few screenshots into the folder you run it from.
+
+## Version
+
+1.1 (December 2026). Made with love for Nanny & Grandad.
